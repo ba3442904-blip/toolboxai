@@ -1,0 +1,25 @@
+# Systemd service template for Toolbox AI Dashboard
+# 1. Copy to /etc/systemd/system/toolbox-dashboard.service
+# 2. Replace CHANGEME_USER and CHANGEME_PATH with your values
+# 3. sudo systemctl daemon-reload
+# 4. sudo systemctl enable --now toolbox-dashboard
+
+[Unit]
+Description=Toolbox AI Dashboard (Flask)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=CHANGEME_USER
+WorkingDirectory=CHANGEME_PATH
+Environment=PATH=CHANGEME_PATH/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+EnvironmentFile=CHANGEME_PATH/.env
+ExecStart=CHANGEME_PATH/venv/bin/python3 CHANGEME_PATH/dashboard.py
+Restart=always
+RestartSec=2
+StandardOutput=append:CHANGEME_PATH/dashboard_service.log
+StandardError=append:CHANGEME_PATH/dashboard_service.log
+
+[Install]
+WantedBy=multi-user.target

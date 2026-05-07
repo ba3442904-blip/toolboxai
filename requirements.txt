@@ -1,0 +1,7 @@
+flask>=2.0
+opencv-python-headless
+numpy
+onnxruntime
+anthropic
+bcrypt
+requests
